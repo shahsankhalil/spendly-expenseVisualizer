@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spendly — Expense Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="login-icon">◈</span>
+        <h1 class="login-title">Spendly</h1>
+      </div>
+      <p class="login-subtitle">Track your spending, visualize your finances</p>
+      
+      <button id="googleLoginBtn" class="google-btn">
+        <svg class="google-icon" viewBox="0 0 24 24">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Sign in with Google
+      </button>
+
+      <p class="login-note">Your data is securely stored in the cloud and synced across all your devices.</p>
+    </div>
+  </div>
+
+  <!-- APP PAGE -->
+  <div id="appPage" class="app" style="display:none">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="user-profile">
+        <img id="userPhoto" class="user-photo" alt="User" />
+        <div class="user-info">
+          <p id="userName" class="user-name">User</p>
+          <p id="userEmail" class="user-email">email@example.com</p>
+        </div>
+        <button id="logoutBtn" class="logout-btn" title="Logout">✕</button>
+      </div>
+
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Spendly</span>
+      </div>
+
+      <div class="month-selector">
+        <button class="month-btn" id="prevMonth">&#8592;</button>
+        <span class="month-label" id="monthLabel">June 2026</span>
+        <button class="month-btn" id="nextMonth">&#8594;</button>
+      </div>
+
+      <div class="budget-box">
+        <label class="input-label">Monthly Budget (PKR)</label>
+        <input type="number" id="budgetInput" class="budget-input" placeholder="e.g. 50000" />
+      </div>
+
+      <form class="add-form" id="addForm">
+        <p class="form-title">Add Expense</p>
+        <label class="input-label">Category</label>
+        <select id="categorySelect" class="form-select">
+          <option value="">Select category</option>
+          <option value="Food">🍜 Food</option>
+          <option value="Rent">🏠 Rent</option>
+          <option value="Transport">🚌 Transport</option>
+          <option value="Education">📚 Education</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Entertainment">🎮 Entertainment</option>
+          <option value="Health">💊 Health</option>
+          <option value="Utilities">💡 Utilities</option>
+          <option value="Other">📦 Other</option>
+        </select>
+
+        <label class="input-label">Description</label>
+        <input type="text" id="descInput" class="form-input" placeholder="e.g. Lunch at cafe" />
+
+        <label class="input-label">Amount (PKR)</label>
+        <input type="number" id="amountInput" class="form-input" placeholder="e.g. 800" />
+
+        <button type="submit" class="add-btn">+ Add Expense</button>
+      </form>
+
+      <button class="clear-btn" id="clearBtn">Clear All Data</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-sub" id="pageSubtitle">Track, visualize, and control your spending.</p>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">☽</button>
+          <button class="export-btn" id="exportBtn">↓ Export PNG</button>
+        </div>
+      </header>
+
+      <!-- STAT CARDS -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <p class="stat-label">Total Spent</p>
+          <p class="stat-value" id="totalSpent">Rs. 0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Budget Left</p>
+          <p class="stat-value" id="budgetLeft">—</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Biggest Category</p>
+          <p class="stat-value" id="biggestCat">—</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">No. of Expenses</p>
+          <p class="stat-value" id="expenseCount">0</p>
+        </div>
+      </div>
+
+      <!-- BUDGET PROGRESS -->
+      <div class="budget-progress-wrap" id="budgetProgressWrap" style="display:none">
+        <div class="progress-header">
+          <span class="progress-label">Budget Usage</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-tip" id="progressTip"></p>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-row">
+        <div class="chart-card" id="donutCard">
+          <p class="chart-title">Spending by Category</p>
+          <div class="donut-wrap">
+            <canvas id="donutChart"></canvas>
+            <div class="donut-center" id="donutCenter">
+              <span class="donut-total" id="donutTotal">Rs. 0</span>
+              <span class="donut-sub">total</span>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="chart-card" id="barCard">
+          <p class="chart-title">Category Breakdown</p>
+          <canvas id="barChart" style="max-height:260px;"></canvas>
+        </div>
+      </div>
+
+      <!-- INSIGHTS -->
+      <div class="insights-box" id="insightsBox" style="display:none">
+        <p class="insights-title">💡 Smart Insights</p>
+        <div class="insights-list" id="insightsList"></div>
+      </div>
+
+      <!-- EXPENSE LIST -->
+      <div class="expense-list-wrap">
+        <div class="list-header">
+          <p class="chart-title" style="margin:0">Recent Expenses</p>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search…" />
+        </div>
+        <div class="expense-list" id="expenseList">
+          <div class="empty-state" id="emptyState">
+            <p class="empty-icon">◈</p>
+            <p class="empty-text">No expenses yet.<br>Add one using the sidebar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading indicator -->
+      <div id="loadingOverlay" class="loading-overlay" style="display:none">
+        <div class="spinner"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase SDK (Compat version - works with traditional code) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- Chart.js & html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <!-- Your app -->
+  <script src="app.js"></script>
+</body>
+</html>
