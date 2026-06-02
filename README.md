@@ -149,7 +149,7 @@ Recruiters will see: "This person can build production apps."
 
 ## Author
 
-**Your Name**  
+**Muhammad Ahsan Khalil**  
 [GitHub](https://github.com/shahsankhalil) · [LinkedIn](www.linkedin.com/in/muhammad-ahsan-khalil-a830a539a) 
 
 ---
